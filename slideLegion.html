@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pest Purge: Contaminated Rodents - Project Dossier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .nav-link {
+            @apply px-3 py-4 text-sm font-medium text-gray-400 hover:text-green-400 transition duration-300;
+        }
+
+        .nav-link.active {
+            @apply border-b-2 border-green-400 text-green-400;
+        }
+
+        .tab-link {
+            @apply px-4 py-2 font-medium text-gray-300 rounded-md hover:bg-gray-700 transition duration-300;
+        }
+
+        .tab-link.active {
+            @apply bg-green-500 text-gray-900 font-bold;
+        }
+
+        .card {
+            @apply bg-gray-800 rounded-lg shadow-lg p-6 transition duration-300 hover:shadow-xl hover:-translate-y-1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Chosen Palette: Industrial Contamination (Dark Gray, Neon Green, Fiery Orange) -->
+    <!-- Application Structure Plan: SPA Tematik dengan navigasi atas yang sticky. Mengelompokkan slide presentasi menjadi 4 bagian utama: 'Beranda' (Hook & Premis), 'Gameplay' (Mekanik, Musuh, Loop - dengan sub-tab), 'Dunia & Atmosfer' (Setting, Inspirasi), dan 'Tim & Teknologi' (Tim, Tools). Struktur ini didorong oleh pengguna, memungkinkan eksplorasi non-linier yang lebih baik daripada dek slide. -->
+    <!-- Visualization & Content Choices: Beranda: Teks hero untuk premis. Gameplay: Flowchart HTML/Tailwind (bukan SVG) untuk gameplay loop, kartu dengan ikon Unicode untuk mekanik, dan grid untuk musuh. Dunia & Atmosfer: Layout 2 kolom untuk membandingkan setting dan latar belakang. Tim & Teknologi: Grid untuk profil tim, dan Chart.js Doughnut Chart untuk memvisualisasikan kategori tools (Tujuan: Inform/Proporsi). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigasi Utama -->
+    <nav class="sticky top-0 z-50 bg-gray-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-white">PEST PURGE</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#beranda" class="nav-link active" data-target="beranda">Beranda</a>
+                        <a href="#gameplay" class="nav-link" data-target="gameplay">Gameplay</a>
+                        <a href="#dunia" class="nav-link" data-target="dunia">Dunia & Atmosfer</a>
+                        <a href="#tim" class="nav-link" data-target="tim">Tim & Teknologi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Bagian Beranda (Premis) -->
+        <section id="beranda" class="app-section">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl">
+                    PEST PURGE: <span class="text-green-400">CONTAMINATED RODENTS</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-400">"Cleansing the city, one shot at a time."</p>
+            </div>
+
+            <div class="mt-12 max-w-3xl mx-auto bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-white mb-4">Premis Cerita</h2>
+                <div class="space-y-4 text-gray-300">
+                    <p>Sebuah fasilitas kimia tua di kota mengalami kebocoran dan limbahnya mencemari lingkungan.</p>
+                    <p>Tikus-tikus yang menghuni saluran pembuangan bermutasi menjadi monster ganas dan mulai
+                        menyebarkan wabah ke permukaan.</p>
+                    <p>Menanggapi krisis ini, pemerintah membentuk unit spesialis <strong class="text-green-400">Hazard
+                            Control Division (HCD)</strong>.</p>
+                    <p>Pemain berperan sebagai <strong class="text-orange-400">'Cleaner'</strong>, operator HCD elit
+                        yang ditugaskan untuk masuk ke zona terkontaminasi dan membersihkan kota dari wabah mutan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Gameplay -->
+        <section id="gameplay" class="app-section hidden">
+            <h2 class="text-3xl font-bold text-white mb-4 text-center">Inti Permainan (Gameplay)</h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto text-center">
+                Bagian ini menjelaskan inti dari 'Pest Purge'. Temukan mekanik utama, pelajari musuh yang akan Anda
+                hadapi, dan pahami siklus permainan yang membuat Anda terus waspada.
+            </p>
+
+            <!-- Navigasi Tab Gameplay -->
+            <div class="flex justify-center space-x-2 sm:space-x-4 mb-8">
+                <button class="tab-link active" data-target="tab-loop">Gameplay Loop</button>
+                <button class="tab-link" data-target="tab-mekanik">Mekanik Utama</button>
+                <button class="tab-link" data-target="tab-musuh">Musuh & Bos</button>
+            </div>
+
+            <!-- Konten Tab -->
+            <div class="tab-content" id="tab-loop">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Siklus Gameplay Loop</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="card text-center w-64">
+                        <span class="text-3xl">🛡️</span>
+                        <h4 class="text-lg font-semibold mt-2">Bertahan Hidup</h4>
+                        <p class="text-sm text-gray-400">Hadapi gelombang musuh.</p>
+                    </div>
+                    <span class="text-3xl text-green-400 font-bold hidden md:block">&rarr;</span>
+                    <div class="card text-center w-64">
+                        <span class="text-3xl">🏆</span>
+                        <h4 class="text-lg font-semibold mt-2">Kumpulkan Skor</h4>
+                        <p class="text-sm text-gray-400">Dapatkan poin dari setiap musuh.</p>
+                    </div>
+                    <span class="text-3xl text-green-400 font-bold hidden md:block">&rarr;</span>
+                    <div class="card text-center w-64">
+                        <span class="text-3xl">⚡</span>
+                        <h4 class="text-lg font-semibold mt-2">Upgrade Senjata</h4>
+                        <p class="text-sm text-gray-400">Jadi lebih kuat.</p>
+                    </div>
+                    <span class="text-3xl text-green-400 font-bold hidden md:block">&rarr;</span>
+                    <div class="card text-center w-64">
+                        <span class="text-3xl">👑</span>
+                        <h4 class="text-lg font-semibold mt-2">Hadapi Bos</h4>
+                        <p class="text-sm text-gray-400">Kalahkan Broodmother.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-mekanik">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Mekanik Utama</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <span class="text-3xl">🎯</span>
+                        <h4 class="text-lg font-semibold mt-2">Shooting System</h4>
+                        <p class="text-sm text-gray-400">Dibuat dengan recoil dan efek suara realistis untuk dampak
+                            memuaskan.</p>
+                    </div>
+                    <div class="card">
+                        <span class="text-3xl">🌊</span>
+                        <h4 class="text-lg font-semibold mt-2">Wave Adaptif</h4>
+                        <p class="text-sm text-gray-400">Setiap gelombang musuh akan lebih sulit, baik jumlah maupun
+                            jenisnya.</p>
+                    </div>
+                    <div class="card">
+                        <span class="text-3xl">💊</span>
+                        <h4 class="text-lg font-semibold mt-2">Power-up</h4>
+                        <p class="text-sm text-gray-400">Ambil item bantuan sementara: Ammo, Antidote, dan Shield.</p>
+                    </div>
+                    <div class="card">
+                        <span class="text-3xl">📈</span>
+                        <h4 class="text-lg font-semibold mt-2">Sistem Skor</h4>
+                        <p class="text-sm text-gray-400">Skor meningkat terus berdasarkan jumlah musuh yang dibasmi
+                            (kill count).</p>
+                    </div>
+                    <div class="card">
+                        <span class="text-3xl">⏱️</span>
+                        <h4 class="text-lg font-semibold mt-2">Fokus Gameplay</h4>
+                        <p class="text-sm text-gray-400">Tempo permainan cepat dan menegangkan di ruang sempit
+                            (close-quarters combat).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-musuh">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Musuh & Bos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card border-t-4 border-orange-400">
+                        <span class="text-3xl">🐀</span>
+                        <h4 class="text-lg font-semibold mt-2">Runner Rat</h4>
+                        <p class="text-sm text-gray-400">Tikus standar yang cepat. Menyerang secara berkelompok untuk
+                            mengepung pemain.</p>
+                    </div>
+                    <div class="card border-t-4 border-green-400">
+                        <span class="text-3xl">💥</span>
+                        <h4 class="text-lg font-semibold mt-2">Bloater Rat</h4>
+                        <p class="text-sm text-gray-400">Tikus yang membengkak. Akan meledak saat mati dan menciptakan
+                            awan gas racun berbahaya.</p>
+                    </div>
+                    <div class="card border-t-4 border-red-500">
+                        <span class="text-3xl">👑</span>
+                        <h4 class="text-lg font-semibold mt-2">The Broodmother</h4>
+                        <p class="text-sm text-gray-400">Bos utama dalam game. Seekor ratu tikus raksasa yang
+                            mengendalikan kawanan.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bagian Dunia & Atmosfer -->
+        <section id="dunia" class="app-section hidden">
+            <h2 class="text-3xl font-bold text-white mb-4 text-center">Dunia & Atmosfer</h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto text-center">
+                Selami dunia 'Pest Purge' yang kelam. Bagian ini mengungkap inspirasi di balik game, tema yang diusung,
+                dan elemen-elemen yang membangun suasana industrial horror.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-bold text-white mb-4">Setting & Visual</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><strong>Lokasi:</strong> Gudang industri terbengkalai dan terowongan metro yang gelap.</li>
+                        <li><strong>Elemen Visual:</strong> Kabut tebal, genangan limbah hijau neon, lampu rusak
+                            berkedip, pipa industri bocor.</li>
+                        <li><strong>Palet Warna:</strong> Abu-abu gelap, Hijau Neon (limbah), dan Oranye (api/ledakan).
+                        </li>
+                        <li><strong>Desain Audio:</strong> Suara langkah kaki menggema, decitan tikus, dengungan mesin
+                            industri tua.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold text-white mb-4">Latar Belakang & Inspirasi</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><strong>Tema Utama:</strong> Pencemaran limbah dan mutasi hewan di lingkungan industri.</li>
+                        <li><strong>Tujuan Proyek:</strong> Menciptakan FPS survival *industrial horror* di Construct 3.
+                        </li>
+                        <li><strong>Pesan Moral:</strong> Keserakahan manusia dapat memicu kehancuran.</li>
+                        <li><strong>Inspirasi:</strong>
+                            <span class="inline-block bg-gray-700 rounded px-2 py-1 text-sm mt-1">Metro Exodus</span>
+                            <span class="inline-block bg-gray-700 rounded px-2 py-1 text-sm mt-1">Doom</span>
+                            <span class="inline-block bg-gray-700 rounded px-2 py-1 text-sm mt-1">Resident Evil</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Tim & Teknologi -->
+        <section id="tim" class="app-section hidden">
+            <h2 class="text-3xl font-bold text-white mb-4 text-center">Tim & Teknologi</h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto text-center">
+                Kenali 'Team LEGION', orang-orang di balik layar, dan perangkat lunak yang mereka gunakan untuk
+                mewujudkan visi ini menjadi kenyataan di Construct 3.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Kolom Tim -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-bold text-white mb-6">Tim Pengembang (Team LEGION)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="card">
+                            <h4 class="text-lg font-semibold text-green-400">Arya Isnaidi</h4>
+                            <p class="text-sm text-gray-300">Project Manager / Programmer</p>
+                            <p class="text-xs text-gray-400 mt-1">(Gameplay & AI Musuh)</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="text-lg font-semibold text-green-400">Bimo Yudha Utama</h4>
+                            <p class="text-sm text-gray-300">Game Designer</p>
+                            <p class="text-xs text-gray-400 mt-1">(Desain Mekanik & Balancing)</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="text-lg font-semibold text-green-400">Caesar Krisna Febrianto</h4>
+                            <p class="text-sm text-gray-300">3D Artist</p>
+                            <p class="text-xs text-gray-400 mt-1">(Model Lingkungan & Pencahayaan)</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="text-lg font-semibold text-green-400">M. Zulfi Abdillah</h4>
+                            <p class="text-sm text-gray-300">Sound Designer</p>
+                            <p class="text-xs text-gray-400 mt-1">(Musik Latar & Efek Suara)</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="text-lg font-semibold text-green-400">Hibban An Nafi Maulidan</h4>
+                            <p class="text-sm text-gray-300">UI/UX Artist</p>
+                            <p class="text-xs text-gray-400 mt-1">(HUD, Menu, dan Logo Game)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Teknologi -->
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Tools & Teknologi</h3>
+                    <div class="card">
+                        <div class="chart-container">
+                            <canvas id="toolsChart"></canvas>
+                        </div>
+                        <ul class="space-y-2 text-gray-300 text-sm mt-4">
+                            <li><strong>Engine:</strong> Construct 3</li>
+                            <li><strong>Aset 3D/2D:</strong> Blender, Krita</li>
+                            <li><strong>Audio:</strong> Audacity</li>
+                            <li><strong>Manajemen:</strong> Trello, GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>"We Clean. We Purge. We Survive."</p>
+            <p class="text-sm mt-1">&copy; 2025 - Team LEGION</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Logika Navigasi Utama
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.app-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('data-target');
+
+                    sections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    });
+
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Logika Tab Gameplay
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetId = link.getAttribute('data-target');
+
+                    tabContents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+
+                    tabLinks.forEach(tab => tab.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Logika Chart.js
+            const ctx = document.getElementById('toolsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Game Engine', 'Aset 3D/2D', 'Audio', 'Manajemen'],
+                    datasets: [{
+                        label: 'Kategori Tools',
+                        data: [1, 2, 1, 2],
+                        backgroundColor: [
+                            '#34D399', // green-400 (Construct 3)
+                            '#F97316', // orange-500 (Blender, Krita)
+                            '#3B82F6', // blue-500 (Audacity)
+                            '#6B7280'  // gray-500 (Trello, GitHub)
+                        ],
+                        borderColor: '#1F2937', // bg-gray-800
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#E5E7EB' // text-gray-200
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
