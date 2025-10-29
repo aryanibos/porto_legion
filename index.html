@@ -46,6 +46,11 @@
 
 <body class="bg-gray-900 text-gray-200">
 
+    <!-- Chosen Palette: Industrial Contamination (Dark Gray, Neon Green, Fiery Orange) -->
+    <!-- Application Structure Plan: SPA Tematik. Pivot ke 2D Top-Down Shooter. Navigasi tetap sama (Beranda, Gameplay, Dunia, Tim). Ini memungkinkan eksplorasi non-linier. -->
+    <!-- Visualization & Content Choices: Gameplay: Info utama (Genre, Platform) ditambahkan. Loop tetap flowchart HTML. Mekanik & Musuh tetap kartu. Dunia: Video inspirasi dikonsolidasi menjadi satu. Galeri gambar diubah untuk mencerminkan aset 2D (sprites, top-down). Tim & Teknologi: Peran tim (3D > 2D) dan Chart.js (data/label untuk tools) diperbarui untuk menghapus Blender. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
     <!-- Navigasi Utama -->
     <nav class="sticky top-0 z-50 bg-gray-800 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -99,6 +104,25 @@
                 hadapi, dan pahami siklus permainan yang membuat Anda terus waspada.
             </p>
 
+            <!-- Info Game Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="card text-center">
+                    <h4 class="text-lg font-semibold text-green-400 mb-2">Genre</h4>
+                    <p class="text-lg text-white">2D Top-Down Arena Shooter</p>
+                    <p class="text-sm text-gray-400">(Wave Survival, Action Horror)</p>
+                </div>
+                <div class="card text-center">
+                    <h4 class="text-lg font-semibold text-green-400 mb-2">Platform</h4>
+                    <p class="text-lg text-white">PC (Windows)</p>
+                    <p class="text-sm text-gray-400">via Construct 3</p>
+                </div>
+                <div class="card text-center">
+                    <h4 class="text-lg font-semibold text-green-400 mb-2">Mode</h4>
+                    <p class="text-lg text-white">Single Player</p>
+                    <p class="text-sm text-gray-400">Fokus pada Skor Tertinggi</p>
+                </div>
+            </div>
+
             <!-- Navigasi Tab Gameplay -->
             <div class="flex justify-center space-x-2 sm:space-x-4 mb-8">
                 <button class="tab-link active" data-target="tab-loop">Gameplay Loop</button>
@@ -142,8 +166,8 @@
                     <div class="card">
                         <span class="text-3xl">🎯</span>
                         <h4 class="text-lg font-semibold mt-2">Shooting System</h4>
-                        <p class="text-sm text-gray-400">Dibuat dengan recoil dan efek suara realistis untuk dampak
-                            memuaskan.</p>
+                        <p class="text-sm text-gray-400">Membidik 360 derajat (Top-Down) dengan efek tembakan dan suara
+                            yang memuaskan.</p>
                     </div>
                     <div class="card">
                         <span class="text-3xl">🌊</span>
@@ -165,8 +189,7 @@
                     <div class="card">
                         <span class="text-3xl">⏱️</span>
                         <h4 class="text-lg font-semibold mt-2">Fokus Gameplay</h4>
-                        <p class="text-sm text-gray-400">Tempo permainan cepat dan menegangkan di ruang sempit
-                            (close-quarters combat).</p>
+                        <p class="text-sm text-gray-400">Tempo permainan cepat dan menegangkan di arena yang sempit.</p>
                     </div>
                 </div>
             </div>
@@ -207,11 +230,12 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="card">
-                    <h3 class="text-xl font-bold text-white mb-4">Setting & Visual</h3>
+                    <h3 class="text-xl font-bold text-white mb-4">Setting & Visual (2D)</h3>
                     <ul class="space-y-3 text-gray-300">
-                        <li><strong>Lokasi:</strong> Gudang industri terbengkalai dan terowongan metro yang gelap.</li>
-                        <li><strong>Elemen Visual:</strong> Kabut tebal, genangan limbah hijau neon, lampu rusak
-                            berkedip, pipa industri bocor.</li>
+                        <li><strong>Lokasi:</strong> Arena (gudang industri, terowongan metro) dilihat dari atas
+                            (Top-Down).</li>
+                        <li><strong>Elemen Visual:</strong> Tilemap lantai yang kotor, genangan limbah hijau, lampu
+                            rusak berkedip, pipa industri bocor.</li>
                         <li><strong>Palet Warna:</strong> Abu-abu gelap, Hijau Neon (limbah), dan Oranye (api/ledakan).
                         </li>
                         <li><strong>Desain Audio:</strong> Suara langkah kaki menggema, decitan tikus, dengungan mesin
@@ -222,114 +246,71 @@
                     <h3 class="text-xl font-bold text-white mb-4">Latar Belakang & Tema</h3>
                     <ul class="space-y-3 text-gray-300">
                         <li><strong>Tema Utama:</strong> Pencemaran limbah dan mutasi hewan di lingkungan industri.</li>
-                        <li><strong>Tujuan Proyek:</strong> Menciptakan FPS survival *industrial horror* di Construct 3.
-                        </li>
+                        <li><strong>Tujuan Proyek:</strong> Menciptakan 2D Top-Down Shooter *industrial horror* di
+                            Construct 3.</li>
                         <li><strong>Pesan Moral:</strong> Keserakahan manusia dapat memicu kehancuran.</li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Bagian Demo Video Inspirasi -->
+            <!-- Bagian Demo Inspirasi BARU (1 Video) -->
             <div class="mt-12">
-                <h3 class="text-2xl font-bold text-white mb-6 text-center">Inspirasi Gameplay (Demo Video)</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                    <!-- Video 1: Metro Exodus -->
-                    <div class="card">
-                        <h4 class="text-lg font-semibold text-green-400 mb-3">Inspirasi: Metro Exodus</h4>
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Inspirasi Atmosfer & Aksi (Video)</h3>
+                <div class="flex justify-center">
+                    <div class="card w-full max-w-2xl">
+                        <h4 class="text-lg font-semibold text-green-400 mb-3">Inspirasi: Doom (Aksi Cepat & Brutal)</h4>
                         <div class="relative w-full rounded-lg overflow-hidden" style="padding-bottom: 56.25%;">
                             <iframe class="absolute top-0 left-0 w-full h-full"
-                                src="https://www.youtube.com/embed/fbbqlvuovQ0" title="Metro Exodus Gameplay"
-                                frameborder="0"
+                                src="https://www.youtube.com/embed/fbbqlvuovQ0?si=yxunKWwzKMP4hUXx"
+                                title="Doom Gameplay Trailer" frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen></iframe>
                         </div>
-                        <p class="text-xs text-gray-400 mt-2">Atmosfer survival horror dan lingkungan yang menekan.</p>
-                    </div>
-
-                    <!-- Video 2: Doom (2016) -->
-                    <div class="card">
-                        <h4 class="text-lg font-semibold text-green-400 mb-3">Inspirasi: Doom (2016)</h4>
-                        <div class="relative w-full rounded-lg overflow-hidden" style="padding-bottom: 56.25%;">
-                            <iframe class="absolute top-0 left-0 w-full h-full"
-                                src="https://www.youtube.com/embed/YV2sg4k-jA0" title="Doom Gameplay Trailer"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">Aksi FPS yang cepat, brutal, dan tempo tinggi.</p>
-                    </div>
-
-                    <!-- Video 3: Resident Evil 7 -->
-                    <div class="card">
-                        <h4 class="text-lg font-semibold text-green-400 mb-3">Inspirasi: Resident Evil 7</h4>
-                        <div class="relative w-full rounded-lg overflow-hidden" style="padding-bottom: 56.25%;">
-                            <iframe class="absolute top-0 left-0 w-full h-full"
-                                src="https://www.youtube.com/embed/W1OUs3HwMyA" title="Resident Evil 7 Trailer"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">Elemen horor, ruang sempit, dan mutasi biologis.</p>
+                        <p class="text-xs text-gray-400 mt-2">Meskipun game kami 2D, kami mengambil inspirasi dari tempo
+                            aksi FPS modern yang cepat, brutal, dan memacu adrenalin seperti Doom.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Bagian Galeri Konsep & Aset BARU -->
+            <!-- Galeri Konsep & Aset (Versi 2D) -->
             <div class="mt-12">
-                <h3 class="text-2xl font-bold text-white mb-6 text-center">Galeri Konsep & Aset</h3>
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Galeri Konsep & Aset (2D)</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    <!-- Gambar Konsep 1: Lingkungan Gudang -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Konsep+Gudang+Industri"
-                            alt="Konsep Gudang Industri" class="w-full h-auto rounded-lg mb-3">
-                        <h4 class="text-lg font-semibold text-green-400">Konsep Lingkungan</h4>
-                        <p class="text-sm text-gray-400">Sketsa awal atau render 3D dari arena gudang yang kotor dan
-                            terbengkalai.</p>
+                        <img src="img/arena_konsep.png" alt="Konsep Arena Gudang Top-Down"
+                            class="w-full h-auto rounded-lg mb-3">
+                        <h4 class="text-lg font-semibold text-green-400">Konsep Arena</h4>
+                        <p class="text-sm text-gray-400">Desain tilemap untuk arena gudang dari perspektif Top-Down.</p>
                     </div>
-
-                    <!-- Gambar Konsep 2: Tikus Mutan -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Desain+Tikus+Mutan"
-                            alt="Desain Tikus Mutan" class="w-full h-auto rounded-lg mb-3">
-                        <h4 class="text-lg font-semibold text-green-400">Desain Karakter Musuh</h4>
-                        <p class="text-sm text-gray-400">Desain visual 'Runner Rat' dengan mata merah menyala dan tubuh
-                            yang cacat.</p>
+                        <img src="img/sprite_musuh.png" alt="Sprite Sheet Tikus Mutan"
+                            class="w-full h-auto rounded-lg mb-3">
+                        <h4 class="text-lg font-semibold text-green-400">Sprite Karakter Musuh</h4>
+                        <p class="text-sm text-gray-400">Animasi walk-cycle untuk 'Runner Rat' (atas, bawah, kiri,
+                            kanan).</p>
                     </div>
-
-                    <!-- Gambar Konsep 3: The Broodmother -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Konsep+The+Broodmother"
-                            alt="Konsep The Broodmother" class="w-full h-auto rounded-lg mb-3">
+                        <img src="img/bos.png" alt="Konsep The Broodmother 2D" class="w-full h-auto rounded-lg mb-3">
                         <h4 class="text-lg font-semibold text-green-400">Konsep Bos: The Broodmother</h4>
-                        <p class="text-sm text-gray-400">Ilustrasi ratu tikus raksasa yang menyatu dengan limbah kimia.
-                        </p>
+                        <p class="text-sm text-gray-400">Ilustrasi 2D untuk bos ratu tikus raksasa sebagai sprite statis
+                            atau multi-bagian.</p>
                     </div>
-
-                    <!-- Gambar Konsep 4: Senjata Pemain -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Desain+Senjata+Pemain"
-                            alt="Desain Senjata Pemain" class="w-full h-auto rounded-lg mb-3">
-                        <h4 class="text-lg font-semibold text-green-400">Desain Senjata Pemain</h4>
-                        <p class="text-sm text-gray-400">Konsep awal atau model 3D dari senjata dasar (misal: *Slime
-                            Gun*).</p>
+                        <img src="img/sprite_hero.png" alt="Sprite Pemain" class="w-full h-auto rounded-lg mb-3">
+                        <h4 class="text-lg font-semibold text-green-400">Desain Sprite Pemain</h4>
+                        <p class="text-sm text-gray-400">Sprite 'Cleaner' dengan berbagai animasi (diam, lari,
+                            menembak).</p>
                     </div>
-
-                    <!-- Gambar Konsep 5: Screenshot UI/HUD -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Screenshot+UI+HUD"
-                            alt="Screenshot UI HUD" class="w-full h-auto rounded-lg mb-3">
+                        <img src="img/darah.png" alt="Screenshot UI HUD" class="w-full h-auto rounded-lg mb-3">
                         <h4 class="text-lg font-semibold text-green-400">Tampilan UI/HUD</h4>
                         <p class="text-sm text-gray-400">Contoh tampilan Health, Amunisi, dan Skor di layar game.</p>
                     </div>
-
-                    <!-- Gambar Konsep 6: Efek Limbah Hijau -->
                     <div class="card p-4">
-                        <img src="https://via.placeholder.com/600x400/2C3E50/ECF0F1?text=Efek+Limbah+Hijau"
-                            alt="Efek Limbah Hijau" class="w-full h-auto rounded-lg mb-3">
-                        <h4 class="text-lg font-semibold text-green-400">Efek Visual Utama</h4>
-                        <p class="text-sm text-gray-400">Visualisasi genangan limbah hijau neon di lingkungan game.</p>
+                        <img src="img/arena_konsep.png" alt="Efek Limbah 2D" class="w-full h-auto rounded-lg mb-3">
+                        <h4 class="text-lg font-semibold text-green-400">Aset Lingkungan</h4>
+                        <p class="text-sm text-gray-400">Sprite tileable untuk genangan limbah hijau yang berbahaya.</p>
                     </div>
 
                 </div>
@@ -346,7 +327,7 @@
             </p>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Kolom Tim -->
+                <!-- Kolom Tim (Diperbarui untuk 2D) -->
                 <div class="lg:col-span-2">
                     <h3 class="text-2xl font-bold text-white mb-6">Tim Pengembang (Team LEGION)</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -362,8 +343,8 @@
                         </div>
                         <div class="card">
                             <h4 class="text-lg font-semibold text-green-400">Caesar Krisna Febrianto</h4>
-                            <p class="text-sm text-gray-300">3D Artist</p>
-                            <p class="text-xs text-gray-400 mt-1">(Model Lingkungan & Pencahayaan)</p>
+                            <p class="text-sm text-gray-300">2D Artist</p>
+                            <p class="text-xs text-gray-400 mt-1">(Sprite Lingkungan & Karakter)</p>
                         </div>
                         <div class="card">
                             <h4 class="text-lg font-semibold text-green-400">M. Zulfi Abdillah</h4>
@@ -372,13 +353,13 @@
                         </div>
                         <div class="card">
                             <h4 class="text-lg font-semibold text-green-400">Hibban An Nafi Maulidan</h4>
-                            <p class="text-sm text-gray-300">UI/UX Artist</p>
-                            <p class="text-xs text-gray-400 mt-1">(HUD, Menu, dan Logo Game)</p>
+                            <p class="text-sm text-gray-300">UI/UX & 2D Artist</p>
+                            <p class="text-xs text-gray-400 mt-1">(HUD, Menu, dan Aset 2D)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kolom Teknologi -->
+                <!-- Kolom Teknologi (Diperbarui untuk 2D) -->
                 <div>
                     <h3 class="text-2xl font-bold text-white mb-6">Tools & Teknologi</h3>
                     <div class="card">
@@ -387,7 +368,7 @@
                         </div>
                         <ul class="space-y-2 text-gray-300 text-sm mt-4">
                             <li><strong>Engine:</strong> Construct 3</li>
-                            <li><strong>Aset 3D/2D:</strong> Blender, Krita</li>
+                            <li><strong>Aset 2D:</strong> Krita</li>
                             <li><strong>Audio:</strong> Audacity</li>
                             <li><strong>Manajemen:</strong> Trello, GitHub</li>
                         </ul>
@@ -452,18 +433,18 @@
                 });
             });
 
-            // Logika Chart.js
+            // Logika Chart.js (Diperbarui untuk 2D)
             const ctx = document.getElementById('toolsChart').getContext('2d');
             new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Game Engine', 'Aset 3D/2D', 'Audio', 'Manajemen'],
+                    labels: ['Game Engine', 'Aset 2D', 'Audio', 'Manajemen'],
                     datasets: [{
                         label: 'Kategori Tools',
-                        data: [1, 2, 1, 2],
+                        data: [1, 1, 1, 2], // Diubah dari [1, 2, 1, 2] karena Blender dihapus
                         backgroundColor: [
                             '#34D399', // green-400 (Construct 3)
-                            '#F97316', // orange-500 (Blender, Krita)
+                            '#F97316', // orange-500 (Krita)
                             '#3B82F6', // blue-500 (Audacity)
                             '#6B7280'  // gray-500 (Trello, GitHub)
                         ],
